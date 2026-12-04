@@ -1,0 +1,27 @@
+# Python, editors and Office
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+~$*
+.~lock.*
+*.tmp
+*.swp
+.vscode/
+.idea/
+*.bak
+# Author-owned manuscripts, examples and project configuration
+Chapter_*/
+work/
+private/
+domain_profile.private.md
+style_anchors.private.md
+*.private.json
+*.private.md
+.env
+.env.*
+*.docx
+*.pdf
+*.zip

@@ -1,0 +1,38 @@
+name: Repository checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.9", "3.12"]
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run the regression suite
+        run: python -m unittest discover -s tests -v
+      - name: Verify isolated standard-library entry points
+        shell: python
+        run: |
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          for script in sorted(Path("scripts").glob("*.py")):
+              subprocess.run([sys.executable, "-I", "-S", "-B", str(script), "--help"], check=True)
+          subprocess.run([sys.executable, "-I", "-S", "-B", "-m", "unittest",
+                          "discover", "-s", "tests", "-v"], check=True)

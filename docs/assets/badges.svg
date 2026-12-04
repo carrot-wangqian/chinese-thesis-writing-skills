@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="372" height="28" viewBox="0 0 372 28" role="img" aria-labelledby="title">
+  <title id="title">License MIT · Python 3.9+ · Zero Dependencies</title>
+  <g stroke="#becdce">
+    <rect x="1" y="1" width="101" height="26" rx="6" fill="#edf3f4"/>
+    <rect x="111" y="1" width="107" height="26" rx="6" fill="#eaf5f0"/>
+    <rect x="227" y="1" width="144" height="26" rx="6" fill="#faf1e6"/>
+  </g>
+  <g font-family="Verdana, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+    <text x="51" y="18.5" fill="#203e52">License MIT</text>
+    <text x="164" y="18.5" fill="#155c51">Python 3.9+</text>
+    <text x="299" y="18.5" fill="#744b25">Zero Dependencies</text>
+  </g>
+</svg>
